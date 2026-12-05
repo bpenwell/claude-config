@@ -107,7 +107,9 @@ placeholder into a live config. Env values may use `~`, `$HOME`, or `%USERPROFIL
 
 Servers defined here: `zola` (stdio, needs a local `zola-mcp` install — invoke `node` against the
 entrypoint directly, its `npx` shebang is broken), `gsc` (Google Search Console, needs a
-service-account JSON on disk), and `posthog` (HTTP, bearer token + project id).
+service-account JSON on disk), and `posthog` (HTTP, bearer token + project id). The env file also holds non-MCP
+secrets that other tools read directly, such as `INTERNAL_EMAILS` for InstantlyAnalyze's PostHog
+dashboard sync.
 
 ## Keeping private config out of this repo
 
