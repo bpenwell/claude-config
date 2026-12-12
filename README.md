@@ -86,9 +86,15 @@ then `~/.claude/validate.*` (`.ps1`/`.cmd` are tried first on Windows). If none 
 allows the stop. It fails open everywhere — a broken validator never traps Claude.
 
 ### `skills/`
-`acpx`, `brainstorming`, `football-janitor`, `football-ralph`, `gap-review`, `grill-me`, `humanizer`, `saas-launch-checklist`, `validate`.
+`acpx`, `brainstorming`, `football-janitor`, `football-ralph`, `gap-review`, `grill-me`, `humanizer`, `ia-pr-steward`, `saas-launch-checklist`, `validate`.
 
 Installed one directory at a time, so skills that exist only on one machine are left alone.
+
+Two skills ship a `cron.sh` beside their `SKILL.md` for scheduled headless runs: `gap-review` and
+`ia-pr-steward`. The second reviews, merges and unblocks InstantlyAnalyze PRs and checks deploy health
+twice a day (`0 7,19 * * *`). Each wrapper takes a lock, sets a timeout and a cron-safe PATH, and logs
+under `~/.local/state/<skill>/`. Crontab entries aren't installed by `install.sh`. Add them with
+`crontab -e` on the machine that should run them.
 
 ### `mcp/`
 `servers.template.json` defines the servers; `merge-mcp.mjs` renders it and merges the result into
